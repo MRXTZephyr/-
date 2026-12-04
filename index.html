@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d20">
+  <meta name="description" content="Праздничная страница для Танзилы — 19 лет.">
+  <title>Танзила · 19</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="wall" aria-hidden="true"></div>
+  <div id="media" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="К началу">T<span>✦</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    <nav id="mainNav" aria-label="Основная навигация">
+      <a href="#music">Музыка</a>
+      <a href="#letters">Послание</a>
+      <a href="#gift">Подарок</a>
+      <a href="#capsule">Капсула</a>
+      <a href="#shadow">Тень</a>
+      <a href="#graduate">Выпускница</a>
+      <a href="#game">Игра</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <p class="eyebrow reveal">ОДНА ОСОБЕННАЯ ДАТА · ОДИН ОСОБЕННЫЙ ЧЕЛОВЕК</p>
+      <div class="hero-number reveal"><span>1</span><span>9</span></div>
+      <h1 class="hero-name reveal">Танзила</h1>
+      <p class="hero-kicker">С днём рождения</p>
+      <a class="scroll-cue" href="#music"><span></span>листай вниз</a>
+      <div class="hero-sticker sticker-a">✨</div><div class="hero-sticker sticker-b">19 лет</div>
+      <div class="hero-burst" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="section music-section" id="music">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 01 · НАСТРОЕНИЕ</p>
+        <h2>Пусть звучит <em>твой</em> день</h2>
+      </div>
+      <div class="music-layout">
+        <div class="record-stage">
+          <div class="record-glow"></div>
+          <div class="record" id="record"><div class="record-label">T<span>✦</span></div></div>
+          <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="track-list" id="trackList" aria-label="Музыкальные дорожки">
+          <button class="track-disc" type="button" data-track="0" aria-label="Включить музыкальную дорожку 1" aria-pressed="false"></button>
+          <button class="track-disc" type="button" data-track="1" aria-label="Включить музыкальную дорожку 2" aria-pressed="false"></button>
+          <button class="track-disc" type="button" data-track="2" aria-label="Включить музыкальную дорожку 3" aria-pressed="false"></button>
+          <button class="track-disc" type="button" data-track="3" aria-label="Включить музыкальную дорожку 4" aria-pressed="false"></button>
+          <button class="track-disc" type="button" data-track="4" aria-label="Включить музыкальную дорожку 5" aria-pressed="false"></button>
+        </div>
+      </div>
+      <audio id="audioPlayer" preload="none"></audio>
+    </section>
+
+    <section class="section letter-section" id="letters">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 02 · НЕСКОЛЬКО СЛОВ ОТ СЕРДЦА</p>
+        <h2>Есть слова, которые <em>хочется</em> сохранить</h2>
+        <p>Проведи ластиком по буквам: они рассыплются, а потом их можно вернуть на свои места.</p>
+      </div>
+      <div class="letter-card" id="letterCard">
+        <div class="letter-top"><span>ЛИЧНО ДЛЯ ТЕБЯ</span><span>✧ 19 ✧</span></div>
+        <div class="letter-copy-area" id="letterCopyArea">
+          <p id="letterText" class="letter-text"></p>
+          <div class="eraser" id="eraser" role="button" tabindex="0" aria-label="Перетащить ластик по тексту"></div>
+        </div>
+        <div class="letter-bottom">
+          <button class="fallen-area" id="fallenArea" type="button" aria-label="Вернуть все стёртые буквы на место">
+            <span class="fallen-title">НАКОПЛЕННЫЕ БУКВЫ · НАЖМИ, ЧТОБЫ ВЕРНУТЬ ТЕКСТ</span>
+            <span class="fallen-letters" id="fallenLetters"><span class="empty-hint">Здесь появятся стёртые буквы</span></span>
+          </button>
+        </div>
+        <button class="text-button" id="restoreAll" type="button">Вернуть все буквы на место ↗</button>
+      </div>
+    </section>
+
+    <section class="section gift-section" id="gift">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 03 · ТО, ЧТО СПРЯТАНО ВНУТРИ</p>
+        <h2>У этого подарка <em>есть секрет</em></h2>
+        <p>Поверни коробку и нажми на неё, чтобы открыть сюрприз.</p>
+      </div>
+      <div class="gift-scene" id="giftScene">
+        <canvas id="gift3d" aria-label="Интерактивный трёхмерный подарок"></canvas>
+        <button class="gift-fallback" id="giftFallback" type="button" aria-label="Открыть трёхмерный подарок">
+          <span class="fallback-box"><i class="fallback-lid"></i><i class="fallback-ribbon"></i><i class="fallback-bow"></i></span>
+          <span class="fallback-spark spark-a">✦</span><span class="fallback-spark spark-b">✧</span>
+        </button>
+        <p class="gift-caption" id="giftCaption">Нажми на подарок</p>
+        <div class="gift-message" id="giftMessage" hidden>
+          <span>✧</span><b>Твой маленький секрет</b>
+          <p id="giftMessageText">Пусть в этом году найдётся место для каждого маленького чуда.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capsule-section" id="capsule">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 04 · НА БУДУЩЕЕ</p>
+        <h2>Капсула <em>добрых вещей</em></h2>
+        <p>Нажимай на капсулу — внутри постепенно соберутся пожелания.</p>
+      </div>
+      <button id="cap" class="capsule" type="button" aria-label="Добавить пожелание в капсулу"><span id="coins"></span></button>
+      <p class="capsule-status" id="capsuleStatus">Открой капсулу первым касанием</p>
+    </section>
+
+    <section class="section shadow-section" id="shadow">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 05 · ВНУТРЕННИЙ СВЕТ</p>
+        <h2>Даже тень умеет <em>танцевать</em></h2>
+        <p>Иногда внутри нас живёт та самая версия, которая уже знает: всё получится.</p>
+      </div>
+      <div class="original-shadow-scene">
+        <svg aria-label="Танзила идёт, опустив голову, а её тень танцует" viewbox="0 0 400 500">
+<defs><pattern height="50" id="tl" patternunits="userSpaceOnUse" width="50"><rect fill="#3f3d4b" height="50" width="50"></rect><path d="M0 0H50V50" fill="none" stroke="#ffffff1a" stroke-width="2"></path></pattern></defs>
+<rect fill="url(#tl)" height="430" width="400"></rect>
+<rect fill="#25232d" height="70" width="400" y="430"></rect>
+<g class="cw"><g fill="#e9e6f2" opacity=".85"><rect height="44" width="70" x="0" y="440"></rect><rect height="44" width="70" x="110" y="440"></rect><rect height="44" width="70" x="220" y="440"></rect><rect height="44" width="70" x="330" y="440"></rect><rect height="44" width="70" x="440" y="440"></rect></g></g>
+<!-- тень: в отличном настроении -->
+<g class="hop" fill="#0a0810" opacity=".6">
+<g class="fw"><path d="M290 255C350 180 372 285 318 318C336 290 322 268 290 255Z"></path></g>
+<g class="fw"><path d="M290 255C230 180 208 285 262 318C244 290 258 268 290 255Z"></path></g>
+<rect height="74" rx="6" transform="rotate(10 279 332)" width="14" x="272" y="332"></rect><rect height="74" rx="6" transform="rotate(-10 301 332)" width="14" x="294" y="332"></rect>
+<rect height="92" rx="18" width="56" x="262" y="250"></rect>
+<rect height="62" rx="6" transform="rotate(-38 262 262)" width="12" x="226" y="224"></rect><rect height="62" rx="6" transform="rotate(38 318 262)" width="12" x="342" y="224"></rect>
+<circle cx="290" cy="222" r="21"></circle><path d="M262 200L290 190L318 200L290 210Z"></path>
+</g>
+<g fill="#ffbe3d"><circle class="tw" cx="226" cy="190" r="4"></circle><circle class="tw" cx="356" cy="170" r="3" style="animation-delay:.3s"></circle><circle class="tw" cx="300" cy="140" r="4" style="animation-delay:.6s"></circle></g>
+<!-- Танзила: идёт, опустив голову -->
+<g class="bob">
+
+
+<g class="lg1"><rect fill="#2a1a22" height="92" rx="6" width="16" x="122" y="330"></rect><rect fill="#15121f" height="12" rx="6" width="26" x="118" y="414"></rect></g>
+<g class="lg2"><rect fill="#2a1a22" height="92" rx="6" width="16" x="144" y="330"></rect><rect fill="#15121f" height="12" rx="6" width="26" x="140" y="414"></rect></g>
+<g transform="rotate(9 141 335)">
+<rect fill="#7a1426" height="112" rx="18" width="58" x="112" y="235"></rect>
+<path d="M128 237L141 262L154 237Z" fill="#fdf6ee"></path>
+<rect fill="#6a0f20" height="76" rx="7" width="14" x="104" y="250"></rect>
+<rect fill="#6a0f20" height="14" rx="7" width="46" x="156" y="286"></rect><rect fill="#39e5b6" height="40" rx="3" width="28" x="170" y="268"></rect><rect fill="#1f8f72" height="40" width="6" x="170" y="268"></rect>
+<path d="M118 214C112 262 122 270 128 276C124 250 128 236 132 224Z" fill="#1c1118"></path>
+<circle cx="150" cy="224" fill="#f1c9a5" r="22"></circle>
+<path d="M126 222C122 190 178 188 174 222C160 208 140 208 126 222Z" fill="#1c1118"></path>
+<path d="M120 200L152 188L186 200L152 212Z" fill="#1d1420"></path><path d="M180 200q8 14 4 28" fill="none" stroke="#ffbe3d" stroke-width="3"></path>
+</g>
+</g>
+</svg>
+      </div>
+      <p class="scene-caption">Иди своим шагом. Твой свет уже с тобой.</p>
+    </section>
+
+    <section class="section grad-section" id="graduate">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 06 · ВПЕРЕДИ ТАК МНОГО</p>
+        <h2>Выпускница, которой <em>всё по плечу</em></h2>
+        <p>Это не финальная точка, а красивая запятая перед всем, что ты ещё создашь.</p>
+      </div>
+      <div class="graduate-card original-graduate">
+        <div class="grad-halo"></div>
+        <svg class="graduate-character" aria-label="Танзила в студенческой мантии и шапочке" viewbox="0 0 300 380">
+<defs><lineargradient id="bgg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffbe3d"></stop><stop offset="1" stop-color="#ff4b4b"></stop></lineargradient></defs>
+<path d="M20 380V150a130 130 0 0 1 260 0V380z" fill="url(#bgg)"></path>
+<path d="M100 190C88 100 212 100 200 190L208 296C182 286 170 256 168 232L132 232C130 256 118 286 92 296Z" fill="#1c1118"></path>
+<path d="M38 380C44 292 90 262 150 262C210 262 256 292 262 380Z" fill="#6e1020"></path>
+<path d="M118 266L150 326L182 266Z" fill="#fdf6ee"></path><path d="M100 272L150 380L128 380L92 290Z M200 272L150 380L172 380L208 290Z" fill="#52091a"></path>
+<rect fill="#e6b896" height="40" width="30" x="135" y="232"></rect>
+<ellipse cx="150" cy="192" fill="#f1c9a5" rx="46" ry="54"></ellipse>
+<path d="M104 176C108 126 192 126 196 176C172 154 128 154 104 176Z" fill="#1c1118"></path>
+<path d="M128 194q8 6 16 0M156 194q8 6 16 0" fill="none" stroke="#3b2430" stroke-linecap="round" stroke-width="3"></path>
+<path d="M138 216q12 12 24 0" fill="none" stroke="#b5475f" stroke-linecap="round" stroke-width="3.5"></path>
+<circle cx="124" cy="208" fill="#ff8aa8" opacity=".4" r="7"></circle><circle cx="176" cy="208" fill="#ff8aa8" opacity=".4" r="7"></circle>
+<path d="M70 132L150 100L230 132L150 162Z" fill="#1d1420"></path><path d="M112 144v22q38 20 76 0v-22q-38 14-76 0Z" fill="#2a1c2c"></path>
+<path d="M222 134v48" stroke="#ffbe3d" stroke-width="3"></path><circle cx="222" cy="186" fill="#ffbe3d" r="6"></circle><circle cx="150" cy="131" fill="#ffbe3d" r="5"></circle>
+<rect fill="#f8ecd0" height="16" rx="8" transform="rotate(-8 150 334)" width="172" x="64" y="326"></rect><rect fill="#ff4b4b" height="24" transform="rotate(-8 150 334)" width="14" x="140" y="322"></rect>
+</svg>
+        <div class="grad-copy"><span>И ЭТО ТОЛЬКО НАЧАЛО</span><strong>Твоя история<br>будет красивой.</strong><small>Не потому что всё будет легко, а потому что ты справишься.</small></div>
+      </div>
+    </section>
+
+    <section class="section game-section" id="game">
+      <div class="section-heading">
+        <p class="eyebrow">ГЛАВА 07 · МАЛЕНЬКОЕ ПРИКЛЮЧЕНИЕ</p>
+        <h2>Собери созвездие <em>из 19 звёзд</em></h2>
+        <p>Лови звёздочки, пока они не улетели. Когда соберёшь все, откроется последнее послание.</p>
+      </div>
+      <div class="game-panel">
+        <div class="game-score"><span id="score">0</span><small>/ 19</small></div>
+        <div class="game-field" id="gameField"><div class="game-start" id="gameStart">Нажми «Начать» и лови звёзды ✦</div></div>
+        <div class="game-controls"><button class="glow-button" id="startGame" type="button">Начать игру</button><p id="gameStatus">Звёзды ждут тебя</p></div>
+        <div class="constellation-message" id="constellationMessage" hidden>
+          <div class="constellation-icon">✧</div><h3>Ты собрала своё созвездие!</h3>
+          <p>Пусть в твоей жизни всегда будет место мечтам, неожиданным поворотам и людям, рядом с которыми тепло.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finale-section" id="finale">
+      <p class="eyebrow">И ПОСЛЕДНЕЕ, НО САМОЕ ВАЖНОЕ</p>
+      <div class="finale-star">✦</div>
+      <h2>С днём рождения,<br><em>Танзила!</em></h2>
+      <p class="finale-wish">Пусть в твоих днях будет больше поводов улыбаться, больше смелости выбирать своё и больше мгновений, которые хочется остановить. Не торопись становиться кем-то другим. В тебе уже есть много прекрасного.</p>
+      <p class="signature">С теплом, <span>Абдусамат</span></p>
+      <a class="back-top" href="#home">Вернуться к началу ↑</a>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
